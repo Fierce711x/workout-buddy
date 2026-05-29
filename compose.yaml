@@ -1,0 +1,27 @@
+services:
+  server:
+    build: ./BackEnd
+    ports:
+      - "127.0.0.1:4000:4000"
+    env_file:
+      - ./BackEnd/.env
+    volumes:
+      - ./BackEnd:/app
+      - /app/node_modules
+    networks:
+      - app-network
+  web:
+    build: ./FrontEnd
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./FrontEnd:/app
+      - /app/node_modules
+    depends_on:
+      - server
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
